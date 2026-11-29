@@ -156,6 +156,35 @@ class QualityEventConsumer:
                     except Exception as err:
                         logger.warning(f"Failed to cache quality analysis in Redis: {err}")
 
+                # UC-54/56 & UC-59/61: Nếu ToxicityScore > 0.70 hoặc toxic, phát sự kiện tự động ẩn & cảnh báo Moderator
+                tox_prob = getattr(result.toxicity, "probability", 0.0) or 0.0
+                tox_label = getattr(result.toxicity, "label", "safe")
+                if tox_prob > 0.70 or tox_label == "toxic":
+                    try:
+                        mod_event = {
+                            "eventType": "ModerationAutoHiddenEvent",
+                            "data": {
+                                "entityType": content_type,
+                                "postId": post_id,
+                                "commentId": comment_id,
+                                "toxicityScore": tox_prob,
+                                "toxicityLabel": tox_label,
+                                "qualityScore": result.quality_score,
+                                "reason": "AI auto-moderation: ToxicityScore > 0.70",
+                            },
+                        }
+                        self._channel.basic_publish(
+                            exchange=settings.RABBITMQ_EXCHANGE,
+                            routing_key="moderation.auto_hidden",
+                            body=json.dumps(mod_event).encode("utf-8"),
+                            properties=pika.BasicProperties(delivery_mode=2, content_type="application/json"),
+                        )
+                        logger.warning(
+                            f"Published moderation.auto_hidden for {content_type} {entity_id} (toxicity={tox_prob:.2f})"
+                        )
+                    except Exception as pub_err:
+                        logger.warning(f"Failed to publish moderation.auto_hidden event: {pub_err}")
+
             ch.basic_ack(delivery_tag=method.delivery_tag)
         except Exception as e:
             logger.error(f"Error processing RabbitMQ message: {e}")
