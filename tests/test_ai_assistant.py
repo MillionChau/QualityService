@@ -8,9 +8,7 @@ from app.services.ai_fallback_engine import ai_fallback_engine
 client = TestClient(app)
 
 
-# =============================================================================
 # 1. Tests for AIFallbackEngine (Task 1.15)
-# =============================================================================
 
 def test_fallback_explain_developer_radar():
     metrics = {
@@ -76,9 +74,7 @@ def test_fallback_summarize():
     assert len(res["key_points"]) >= 1
 
 
-# =============================================================================
 # 2. Tests for LLMClient (Task 1.10)
-# =============================================================================
 
 @pytest.mark.asyncio
 async def test_llm_client_disabled_returns_none():
@@ -99,9 +95,7 @@ async def test_llm_client_handles_timeout_gracefully():
         assert result is None
 
 
-# =============================================================================
 # 3. Tests for API Endpoints (Task 1.12, 1.13, 1.14)
-# =============================================================================
 
 def test_api_chat_with_mock_llm():
     mock_reply = (

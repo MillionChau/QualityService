@@ -190,8 +190,7 @@ class AIFallbackEngine:
 
         if any(w in q_lower for w in ["docker", "container", "dockerfile", "compose"]):
             answer_parts.append(
-                "### 🐳 Hướng dẫn về Docker & Containerization:\n"
-                "1. **Multi-stage Build:** Sử dụng nhiều stage để build source và copy binary sang image runtime rút gọn (vd: Alpine/Distroless).\n"
+                "### Hướng dẫn về Docker & Containerization:\n"                "1. **Multi-stage Build:** Sử dụng nhiều stage để build source và copy binary sang image runtime rút gọn (vd: Alpine/Distroless).\n"
                 "2. **Bảo mật:** Không chạy container dưới quyền `root`, thêm user không đặc quyền (`USER appuser`).\n"
                 "3. **Tối ưu Layer Caching:** Đặt các lệnh ít thay đổi (`COPY package.json`, `npm install`) trước các lệnh copy toàn bộ mã nguồn.\n"
                 "4. **.dockerignore:** Luôn loại bỏ `node_modules`, `venv`, file `.git` và file bí mật `.env`."
@@ -200,8 +199,7 @@ class AIFallbackEngine:
 
         elif any(w in q_lower for w in ["microservice", "architecture", "kiến trúc", "clean"]):
             answer_parts.append(
-                "### 🏛️ Tư vấn Kiến trúc Microservices & Clean Architecture:\n"
-                "1. **Phân rã Domain (DDD):** Xác định ranh giới ngữ cảnh (Bounded Context) độc lập cho từng microservice (vd: Identity, Community, Crawler, Quality).\n"
+                "### Tư vấn Kiến trúc Microservices & Clean Architecture:\n"                "1. **Phân rã Domain (DDD):** Xác định ranh giới ngữ cảnh (Bounded Context) độc lập cho từng microservice (vd: Identity, Community, Crawler, Quality).\n"
                 "2. **Giao tiếp Dịch vụ:** Dùng HTTP/REST hoặc gRPC cho truy vấn đồng bộ (synchronous query); dùng Message Broker (RabbitMQ/Kafka) cho sự kiện bất đồng bộ.\n"
                 "3. **Clean Architecture 4 tầng:** Domain (Entities, Rules) -> Application (CQRS, DTOs) -> Infrastructure (EF Core, Repos) -> Presentation/API.\n"
                 "4. **Resilience Pattern:** Áp dụng Circuit Breaker, Retry, Timeout và Graceful Fallback."
@@ -210,8 +208,7 @@ class AIFallbackEngine:
 
         elif any(w in q_lower for w in ["sql", "database", "postgres", "mongo", "cơ sở dữ liệu"]):
             answer_parts.append(
-                "### 💾 Tối ưu Cơ sở dữ liệu (Database Optimization):\n"
-                "1. **Indexing:** Đánh chỉ mục B-Tree cho các cột thường xuyên lọc (`WHERE`), sắp xếp (`ORDER BY`) hoặc khóa ngoại (`FK`).\n"
+                "### Tối ưu Cơ sở dữ liệu (Database Optimization):\n"                "1. **Indexing:** Đánh chỉ mục B-Tree cho các cột thường xuyên lọc (`WHERE`), sắp xếp (`ORDER BY`) hoặc khóa ngoại (`FK`).\n"
                 "2. **Tránh N+1 Query:** Luôn eager loading (`Include` trong EF Core hoặc lookup aggregation trong Mongo).\n"
                 "3. **Phân tách Read/Write:** Triển khai Read Replicas khi lưu lượng đọc vượt trội.\n"
                 "4. **Connection Pooling:** Đảm bảo cấu hình pool connection hợp lý để tránh quá tải RAM cơ sở dữ liệu."
@@ -220,8 +217,7 @@ class AIFallbackEngine:
 
         elif any(w in q_lower for w in ["ci", "cd", "devops", "github action"]):
             answer_parts.append(
-                "### 🚀 Quy trình CI/CD Hiện đại:\n"
-                "1. **Tự động hóa Test & Lint:** Mỗi commit hoặc PR đều phải vượt qua unit tests, static analysis và vulnerability scanning.\n"
+                "### Quy trình CI/CD Hiện đại:\n"                "1. **Tự động hóa Test & Lint:** Mỗi commit hoặc PR đều phải vượt qua unit tests, static analysis và vulnerability scanning.\n"
                 "2. **Zero-downtime Deployment:** Áp dụng chiến lược Blue/Green hoặc Rolling Update.\n"
                 "3. **Quản lý Secrets an toàn:** Sử dụng GitHub Secrets hoặc HashiCorp Vault, tuyệt đối không commit token/key vào Git."
             )
@@ -229,8 +225,7 @@ class AIFallbackEngine:
 
         else:
             answer_parts.append(
-                f"### 💡 Phản hồi từ DevRadar AI Assistant:\n"
-                f"Chúng tôi đã ghi nhận câu hỏi kỹ thuật của bạn: **\"{question}\"**.\n\n"
+                f"### Phản hồi từ DevRadar AI Assistant:\n"                f"Chúng tôi đã ghi nhận câu hỏi kỹ thuật của bạn: **\"{question}\"**.\n\n"
                 "Theo khuyến nghị thực hành tốt nhất (Engineering Best Practices):\n"
                 "- **Thiết kế:** Tuân thủ nguyên lý SOLID, viết mã có tính đóng gói cao và ít phụ thuộc (Loose Coupling).\n"
                 "- **Kiểm thử:** Đảm bảo độ bao phủ kiểm thử tự động (Unit Tests) với các ca biên (edge cases) và kiểm thử hợp đồng API.\n"
