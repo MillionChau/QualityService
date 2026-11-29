@@ -1,9 +1,10 @@
 import json
 import re
 from typing import List, Optional, Dict, Any
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from app.core.auth import get_current_user
 from app.core.config import settings
 from app.core.logging import logger
 from app.clients.llm_client import llm_client
@@ -12,9 +13,7 @@ from app.services.ai_fallback_engine import ai_fallback_engine
 router = APIRouter(prefix="/api/v1/ai", tags=["AI Assistant"])
 
 
-# =============================================================================
 # Schemas
-# =============================================================================
 
 class ChatMessage(BaseModel):
     role: str = Field(..., description="Vai trò: user, assistant, system")
@@ -59,9 +58,7 @@ class ExplainDashboardResponse(BaseModel):
     provider: str = Field(..., description="Nguồn sinh nội dung: external_llm hoặc heuristic_fallback")
 
 
-# =============================================================================
 # Helper function to extract JSON from LLM output
-# =============================================================================
 
 def _extract_json_from_llm(raw: str) -> Optional[Dict[str, Any]]:
     """Trích xuất dictionary từ chuỗi phản hồi LLM (kể cả khi bọc trong markdown code fence)."""
@@ -90,9 +87,7 @@ def _extract_json_from_llm(raw: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-# =============================================================================
 # Endpoints
-# =============================================================================
 
 @router.get("/ai-status", summary="Kiểm tra trạng thái cấu hình AI & UnoRouter LLM")
 @router.get("/status", summary="Kiểm tra trạng thái cấu hình AI & UnoRouter LLM")
@@ -106,7 +101,7 @@ async def ai_status():
     }
 
 
-@router.post("/chat", response_model=ChatResponse, summary="UC-44: Trợ lý AI Hỏi - Đáp kỹ thuật lập trình")
+@router.post("/chat", response_model=ChatResponse, summary="UC-44: Trợ lý AI Hỏi - Đáp kỹ thuật lập trình", dependencies=[Depends(get_current_user)])
 async def ai_chat(req: ChatRequest):
     """
     UC-44: Trợ lý AI Hỏi - Đáp chuyên sâu về kỹ thuật lập trình và kiến trúc hệ thống.
@@ -172,7 +167,7 @@ async def ai_chat(req: ChatRequest):
     )
 
 
-@router.post("/summarize", response_model=SummarizeResponse, summary="UC-46: Tóm tắt bài viết kỹ thuật chuyên sâu bằng AI")
+@router.post("/summarize", response_model=SummarizeResponse, summary="UC-46: Tóm tắt bài viết kỹ thuật chuyên sâu bằng AI", dependencies=[Depends(get_current_user)])
 async def summarize_post(req: SummarizeRequest):
     """
     UC-46: Tóm tắt bài viết kỹ thuật tự động bằng LLM.
@@ -224,7 +219,7 @@ async def summarize_post(req: SummarizeRequest):
     )
 
 
-@router.post("/explain-dashboard", response_model=ExplainDashboardResponse, summary="UC-45: AI Giải thích Biểu đồ Dashboard & Radar năng lực")
+@router.post("/explain-dashboard", response_model=ExplainDashboardResponse, summary="UC-45: AI Giải thích Biểu đồ Dashboard & Radar năng lực", dependencies=[Depends(get_current_user)])
 async def explain_dashboard(req: ExplainDashboardRequest):
     """
     UC-45: Phân tích biểu đồ (Developer Radar 5 trục, Repository Health, Tech Trend, Language Health).

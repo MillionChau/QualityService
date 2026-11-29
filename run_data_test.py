@@ -156,7 +156,7 @@ def test_input_text_interactively():
     pipeline = quality_service.pipeline
 
     print("\n" + "="*85)
-    print(" 🎯 NHẬP VĂN BẢN TRỰC TIẾP ĐỂ TEST LABEL VÀ LƯU VÀO CSDL")
+    print("NHẬP VĂN BẢN TRỰC TIẾP ĐỂ TEST LABEL VÀ LƯU VÀO CSDL")
     print("="*85)
 
     while True:
@@ -177,8 +177,7 @@ def test_input_text_interactively():
         # Chạy dự đoán từ Quality Pipeline
         res: QualityResult = pipeline.process(text)
 
-        status_str = "✅ PASSED (Bài viết IT Hợp Lệ)" if res.is_valid else "❌ FAILED (Bài viết bị Từ chối: Non-IT hoặc Toxic)"
-
+        status_str = "PASSED (Bài viết IT Hợp Lệ)"if res.is_valid else "FAILED (Bài viết bị Từ chối: Non-IT hoặc Toxic)"
         print("\n" + "-"*65)
         print(" KẾT QUẢ DỰ ĐOÁN TỪ QUALITY SERVICE PIPELINE:")
         print("-" * 65)
@@ -231,7 +230,7 @@ def fetch_db_and_relabel():
     pipeline = quality_service.pipeline
 
     print("\n" + "="*85)
-    print(" 📦 LẤY DỮ LIỆU BÀI VIẾT TỪ CSDL MONGODB ATLAS ĐỂ TEST & SỬA NHÃN")
+    print("LẤY DỮ LIỆU BÀI VIẾT TỪ CSDL MONGODB ATLAS ĐỂ TEST & SỬA NHÃN")
     print("="*85)
 
     # 1. Lấy dữ liệu từ CSDL
@@ -311,7 +310,7 @@ def run_evaluation(dataset: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         snippet = res['text'][:26].replace("\n", " ") + ("..." if len(res['text']) > 26 else "")
         valid_str = f"{res['pred_is_valid']} / Exp:{res['exp_is_valid']}"
         score_str = f"{res['pred_score']} ({res['pred_level']})"
-        status_str = "✓ MATCH" if res['overall_match'] else "✗ MISMATCH"
+        status_str = "OK MATCH" if res['overall_match'] else "X MISMATCH"
 
         print(f"{res['id']:<10} | {snippet:<30} | {valid_str:<22} | {score_str:<15} | {status_str}")
 
@@ -324,7 +323,7 @@ def run_evaluation(dataset: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     if total_eval > 0:
         it_acc = (it_matches / total_eval) * 100
         valid_acc = (valid_matches / total_eval) * 100
-        print(f"📊 BÁO CÁO TỔNG HỢP ({total_eval} bản ghi):")
+        print(f"BÁO CÁO TỔNG HỢP ({total_eval} bản ghi):")
         print(f"  - Độ chính xác Phân loại Lĩnh vực IT (is_it):       {it_matches}/{total_eval} ({it_acc:.1f}%)")
         print(f"  - Độ chính xác Duyệt bài DevRadar (IT + Not Toxic):  {valid_matches}/{total_eval} ({valid_acc:.1f}%)\n")
 
@@ -376,13 +375,13 @@ def main():
         # Menu tương tác CLI chính
         while True:
             print("\n" + "="*65)
-            print(" 🚀 DEV RADAR - QUALITY SERVICE DATA TESTER & RELABELER")
+            print("DEV RADAR - QUALITY SERVICE DATA TESTER & RELABELER")
             print("="*65)
-            print("1. 📝 Nhập văn bản trực tiếp để Test Label & Lưu vào CSDL MongoDB")
-            print("2. 📦 Tải bài viết từ CSDL MongoDB Atlas để Test & Sửa nhãn")
-            print("3. 📊 Đánh giá tập dữ liệu file JSON local (Evaluate Dataset)")
-            print("4. 🔄 Đồng bộ / PUT toàn bộ file JSON local vào CSDL MongoDB Atlas")
-            print("5. 🚪 Thoát")
+            print("1.  Nhập văn bản trực tiếp để Test Label & Lưu vào CSDL MongoDB")
+            print("2.  Tải bài viết từ CSDL MongoDB Atlas để Test & Sửa nhãn")
+            print("3.  Đánh giá tập dữ liệu file JSON local (Evaluate Dataset)")
+            print("4.  Đồng bộ / PUT toàn bộ file JSON local vào CSDL MongoDB Atlas")
+            print("5.  Thoát")
 
             choice = input("\nChọn thao tác (1-5): ").strip()
             if choice == "1":

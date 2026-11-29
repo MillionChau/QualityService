@@ -5,13 +5,14 @@ from app.schemas.quality import AnalyzeRequest, BatchAnalyzeRequest, RelabelRequ
 from app.services.quality_service import quality_service
 from app.clients.mongo_client import mongo_client
 from app.clients.llm_client import llm_client
+from app.core.auth import require_admin, require_internal_or_authenticated
 from app.core.config import settings
 from app.core.logging import logger
 
 router = APIRouter(prefix="/api/v1/quality", tags=["Quality Analysis"])
 
 
-@router.post("/analyze", response_model=QualityResult, summary="Phân tích & Đánh giá chất lượng bài viết / bình luận")
+@router.post("/analyze", response_model=QualityResult, summary="Phân tích & Đánh giá chất lượng bài viết / bình luận", dependencies=[require_internal_or_authenticated()])
 async def analyze_quality(request: AnalyzeRequest):
     """
     Nhận nội dung bài viết hoặc bình luận và thực hiện pipeline:
@@ -41,7 +42,7 @@ async def analyze_quality(request: AnalyzeRequest):
         )
 
 
-@router.post("/analyze-batch", summary="Phân tích & Đánh giá hàng loạt bài viết / bình luận")
+@router.post("/analyze-batch", summary="Phân tích & Đánh giá hàng loạt bài viết / bình luận", dependencies=[require_internal_or_authenticated()])
 async def analyze_batch_quality(request: BatchAnalyzeRequest):
     """
     Phân tích đồng thời danh sách bài viết/bình luận phục vụ Admin Dashboard hiển thị điểm số thực tế.
@@ -70,7 +71,7 @@ async def analyze_batch_quality(request: BatchAnalyzeRequest):
     return {"total": len(results), "items": results}
 
 
-@router.put("/relabel", summary="Cập nhật/Sửa nhãn dữ liệu bài viết vào CSDL (MongoDB Atlas)")
+@router.put("/relabel", summary="Cập nhật/Sửa nhãn dữ liệu bài viết vào CSDL (MongoDB Atlas)", dependencies=[require_admin()])
 async def relabel_quality(request: RelabelRequest):
     """
     Cho phép nhập/cập nhật dữ liệu, sửa nhãn (expected_is_it, expected_quality_level, expected_toxicity)
@@ -117,7 +118,7 @@ async def relabel_quality(request: RelabelRequest):
         )
 
 
-@router.get("/results", summary="Lấy danh sách các bài viết đã phân tích & dán nhãn từ CSDL")
+@router.get("/results", summary="Lấy danh sách các bài viết đã phân tích & dán nhãn từ CSDL", dependencies=[require_admin()])
 async def get_quality_results(limit: int = Query(50, ge=1, le=500)):
     """
     Lấy danh sách kết quả phân tích & nhãn bài viết đã lưu trong MongoDB Atlas.

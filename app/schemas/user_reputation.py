@@ -4,13 +4,13 @@ from pydantic import BaseModel, Field
 
 
 class UserRankEnum(str, Enum):
-    NEWCOMER = "Newcomer"                  # 0–99
-    CONTRIBUTOR = "Contributor"            # 100–249
-    DEVELOPER = "Developer"                # 250–449
-    EXPERT = "Expert"                      # 450–649
-    SENIOR = "Senior"                      # 650–799
-    MENTOR = "Mentor"                      # 800–899
-    COMMUNITY_LEADER = "Community Leader"  # 900–1000
+    NEWCOMER = "Newcomer"                  # 0-99
+    CONTRIBUTOR = "Contributor"            # 100-249
+    DEVELOPER = "Developer"                # 250-449
+    EXPERT = "Expert"                      # 450-649
+    SENIOR = "Senior"                      # 650-799
+    MENTOR = "Mentor"                      # 800-899
+    COMMUNITY_LEADER = "Community Leader"  # 900-1000
 
 
 class UserFeatureVector(BaseModel):
