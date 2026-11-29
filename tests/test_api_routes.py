@@ -89,7 +89,7 @@ def test_analyze_and_analyze_batch_with_internal_key(client):
     assert batch_res.status_code == 200
     batch_data = batch_res.json()
     assert batch_data["total"] == 1
-    assert batch_data["results"][0]["content_id"] == "post-1"
+    assert batch_data["items"][0]["content_id"] == "post-1"
 
 
 def test_relabel_requires_admin_role(client):
@@ -107,7 +107,7 @@ def test_ai_assistant_chat_summarize_and_explain_dashboard(client):
     headers = {"Authorization": f"Bearer {member_jwt}"}
 
     with patch("app.api.routes.ai_assistant.llm_client") as mock_llm:
-        mock_llm.is_configured = False
+        mock_llm.is_available.return_value = False
 
         chat_res = client.post(
             "/api/v1/ai/chat",
