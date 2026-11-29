@@ -20,6 +20,17 @@ class ToxicClassifier:
 
         self.toxic_keywords = set()
         self.toxic_slang_patterns = []
+        self.spam_scam_patterns = [
+            r"kiếm tiền online",
+            r"nhận ngay \d+\s*(k|tr|triệu|đ)",
+            r"nạp \d+\s*(k|tr|triệu)\s*nhận",
+            r"uy tín 100%",
+            r"inbox zalo",
+            r"bit\.ly|tinyurl\.com",
+            r"buff follow|tăng follow|mua tài khoản vip",
+            r"nổ hũ|cá độ|lô đề|soi cầu",
+            r"đổi đời không cần",
+        ]
         self.load_keywords()
 
     def load_keywords(self):
@@ -108,10 +119,17 @@ class ToxicClassifier:
         Trả về (label, probability).
         labels: 'safe', 'suspicious', 'toxic'
         """
-        # 1. Chạy Heuristic Profanity Guard trước (Ưu tiên hàng đầu cho chửi thề, văng tục)
+        # 1. Chạy Heuristic Profanity & Spam/Scam Guard trước
         heur_label, heur_prob = self.check_heuristic_profanity(text)
         if heur_label == "toxic":
             return "toxic", heur_prob
+
+        text_lower = text.lower()
+        spam_hits = sum(1 for pat in self.spam_scam_patterns if re.search(pat, text_lower))
+        if spam_hits >= 2:
+            return "spam", 0.90
+        elif spam_hits == 1 and heur_label is None:
+            heur_label, heur_prob = "suspicious", 0.70
 
         # 2. Inference từ mô hình PKL (nếu có)
         if self.loaded_pkl and self.model and self.vectorizer:

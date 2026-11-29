@@ -89,13 +89,14 @@ class ITDomainClassifier:
                 X_vector = self.vectorizer.transform([tokenized_text])
                 prob = float(self.model.predict_proba(X_vector)[0][1])
 
-                # Kết hợp xác suất ML và Keyword Hits linh hoạt:
-                if keyword_hits >= 2:
+                # Kết hợp xác suất ML và Keyword Hits cân bằng (tránh 1 từ khóa ngẫu nhiên ghi đè toàn bộ ngữ cảnh):
+                if keyword_hits >= 3:
                     prob = max(prob, 0.85)
-                elif keyword_hits >= 1:
-                    prob = max(prob, 0.65)
-                elif prob < 0.40 and keyword_hits == 0:
-                    # Chỉ giảm xác suất nếu ML rất không chắc chắn (< 0.40) và hoàn toàn không có từ khóa
+                elif keyword_hits == 2:
+                    prob = max(prob, 0.68 if prob >= 0.25 else 0.52)
+                elif keyword_hits == 1:
+                    prob = min(0.95, prob + 0.12)
+                elif prob < 0.45 and keyword_hits == 0:
                     prob = min(prob, 0.25)
 
                 is_it = prob >= settings.IT_THRESHOLD
