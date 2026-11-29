@@ -12,9 +12,7 @@ from app.services.ai_fallback_engine import ai_fallback_engine
 router = APIRouter(prefix="/api/v1/ai", tags=["AI Assistant"])
 
 
-# =============================================================================
 # Schemas
-# =============================================================================
 
 class ChatMessage(BaseModel):
     role: str = Field(..., description="Vai trò: user, assistant, system")
@@ -59,9 +57,7 @@ class ExplainDashboardResponse(BaseModel):
     provider: str = Field(..., description="Nguồn sinh nội dung: external_llm hoặc heuristic_fallback")
 
 
-# =============================================================================
 # Helper function to extract JSON from LLM output
-# =============================================================================
 
 def _extract_json_from_llm(raw: str) -> Optional[Dict[str, Any]]:
     """Trích xuất dictionary từ chuỗi phản hồi LLM (kể cả khi bọc trong markdown code fence)."""
@@ -90,9 +86,7 @@ def _extract_json_from_llm(raw: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-# =============================================================================
 # Endpoints
-# =============================================================================
 
 @router.get("/ai-status", summary="Kiểm tra trạng thái cấu hình AI & UnoRouter LLM")
 @router.get("/status", summary="Kiểm tra trạng thái cấu hình AI & UnoRouter LLM")
