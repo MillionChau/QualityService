@@ -116,6 +116,12 @@ class QualityService:
         if content_type.lower() == "comment":
             result.is_valid = (result.toxicity.label == "safe")
 
+        if not result.is_valid or result.toxicity.label != "safe":
+            logger.warning(
+                f"[QUALITY_FLAGGED] type={content_type} is_valid={result.is_valid} "
+                f"is_it={result.is_it} toxicity={result.toxicity.label} score={result.quality_score}"
+            )
+
         # Trích xuất và lưu vào MongoDB Atlas ('quality_results')
         if mongo_client.db is not None:
             try:
