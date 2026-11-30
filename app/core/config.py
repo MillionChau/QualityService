@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     # MongoDB Config
 
-    MONGODB_URL: str = "mongodb+srv://shopee-sentiment:***REDACTED***@cluster0.qlbix.mongodb.net/quality"
+    MONGODB_URL: str = os.getenv("MONGODB_URL", "")
     MONGODB_DB_NAME: str = "quality"
 
     # Elasticsearch
